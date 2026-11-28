@@ -56,7 +56,7 @@ python -m pytest tests -v
 预期输出（实测）：
 
 ```
-66 passed in 3.12s
+66 passed
 ```
 
 带 junit 报告：
