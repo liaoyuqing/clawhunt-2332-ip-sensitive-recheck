@@ -50,6 +50,7 @@ class DocEval:
     distinct_spans: int = 0
     duplicate_records: int = 0
     false_positives: int = 0
+    multi_matched_labels: int = 0
     missed: list[dict] = field(default_factory=list)
     false_positive_items: list[dict] = field(default_factory=list)
     detectors: dict[str, int] = field(default_factory=dict)
@@ -66,6 +67,7 @@ class DocEval:
             "distinct_spans": self.distinct_spans,
             "duplicate_records": self.duplicate_records,
             "false_positives": self.false_positives,
+            "multi_matched_labels": self.multi_matched_labels,
             "detectors": dict(sorted(self.detectors.items())),
             "missed": self.missed,
             "false_positive_items": self.false_positive_items,
@@ -112,6 +114,9 @@ def evaluate_document(document: Document, settings: Settings, dedupe: bool = Tru
         if matched:
             result.hits += 1
             used_records.update(matched)
+            if len(matched) > 1:
+                # 同一句里规则分别命中两个相邻词、模型命中整句时，一条标注会被多条记录共同覆盖。
+                result.multi_matched_labels += 1
         else:
             result.missed.append(
                 {
@@ -163,6 +168,7 @@ def run_eval(dedupe: bool = True, settings: Settings | None = None) -> dict:
     hits = sum(item.hits for item in per_doc)
     records = sum(item.records for item in per_doc)
     matched_records = sum(item.matched_records for item in per_doc)
+    multi_matched_labels = sum(item.multi_matched_labels for item in per_doc)
     distinct_spans = sum(item.distinct_spans for item in per_doc)
     false_positives = sum(item.false_positives for item in per_doc)
     detectors: dict[str, int] = {}
@@ -185,6 +191,7 @@ def run_eval(dedupe: bool = True, settings: Settings | None = None) -> dict:
         "missed": targets - hits,
         "records": records,
         "matched_records": matched_records,
+        "multi_matched_labels": multi_matched_labels,
         "distinct_spans": distinct_spans,
         "matched_unique_spans": matched_unique_spans,
         "false_positives": false_positives,
@@ -272,6 +279,18 @@ def render_markdown(report: dict, baseline: dict | None = None) -> str:
             report["precision"] * 100,
             report["matched_records"],
             report["records"],
+        )
+    )
+    lines.append("")
+    lines.append(
+        "为什么命中记录数（%d）比命中标注数（%d）多 %d：有 %d 条标注被同一段里的多条相邻记录共同覆盖"
+        "（同句内规则分别命中两个相邻词、或规则命中整句而模型命中其中一个词），它们指向同一处，"
+        "不属于「同一片段重复写入」，因此不重复计数，也不从分子里剔除。"
+        % (
+            report["matched_records"],
+            report["hits"],
+            report["matched_records"] - report["hits"],
+            report["multi_matched_labels"],
         )
     )
     lines.append("")

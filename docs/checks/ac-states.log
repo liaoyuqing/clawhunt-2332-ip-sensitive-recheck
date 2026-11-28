@@ -8,6 +8,7 @@ AC1｜合并后精确率｜>= 60%｜88.68% (47/53)｜reports/eval_report.json
 AC1｜记录级对账（命中记录 + 误报记录 = 落地记录）｜恒等式成立｜47 + 6 = 53｜reports/eval_report.json
 AC1｜重复记录对账（唯一片段 + 重复记录 = 落地记录）｜恒等式成立｜53 + 0 = 53｜reports/eval_report.json
 AC1｜评测门槛判定｜passed=true｜passed=true｜reports/eval_report.md
+AC1｜命中记录数 - 命中标注数 = 多记录共同覆盖的标注数｜等式成立｜47 - 45 = 2｜reports/eval_report.json
 AC1｜detector 分布（rule/model/rule+model 命中数）｜三类均 > 0｜rule=9 model=32 rule+model=6｜reports/eval_report.md
 AC1｜反向对照：关闭合并后的记录数｜> 合并后记录数｜合并 53 条 / 不合并 61 条｜reports/eval_report.md
 AC2｜引用不在原文时被丢弃｜dropped 且 reason=quote_not_verbatim｜用例 test_hallucinated_quote_is_dropped_with_reason 通过（见 12 条引用相关用例）｜docs/checks/pytest.log

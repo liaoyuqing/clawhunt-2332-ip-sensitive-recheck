@@ -7,6 +7,7 @@
   "recall": 0.9574,
   "precision": 0.8868,
   "matched_records": 47,
+  "multi_matched_labels": 2,
   "distinct_spans": 53,
   "duplicate_records_merged": 0,
   "duplicate_records_unmerged": 6,

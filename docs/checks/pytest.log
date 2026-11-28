@@ -79,7 +79,7 @@ tests/test_segmenter.py::test_segments_do_not_overlap PASSED             [ 98%]
 tests/test_segmenter.py::test_empty_text_returns_no_segments PASSED      [100%]
 
 - generated xml file: .\docs\checks\pytest-junit.xml -
-============================= 68 passed in 1.51s ==============================
+============================= 68 passed in 1.79s ==============================
 
 [stderr]
 ~\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.

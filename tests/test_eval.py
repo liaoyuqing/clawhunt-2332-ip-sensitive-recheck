@@ -51,6 +51,8 @@ def test_report_numbers_reconcile() -> None:
     # 召回率：命中标注 / 标注总数
     assert report["hits"] + report["missed"] == report["targets"]
     assert abs(report["recall"] - round(report["hits"] / report["targets"], 4)) < 1e-9
+    # 命中记录数多于命中标注数的部分，必须能用「多记录共同覆盖的标注数」解释清楚
+    assert report["matched_records"] - report["hits"] == report["multi_matched_labels"]
     # 唯一片段口径的精确率同样可验算，且合并后两条口径一致
     assert abs(report["span_precision"] - round(report["matched_unique_spans"] / report["distinct_spans"], 4)) < 1e-9
     assert report["span_precision"] == report["precision"]

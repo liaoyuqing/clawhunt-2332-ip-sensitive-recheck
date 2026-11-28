@@ -20,6 +20,7 @@
     "missed": 2,
     "records": 53,
     "matched_records": 47,
+    "multi_matched_labels": 2,
     "distinct_spans": 53,
     "matched_unique_spans": 47,
     "false_positives": 6,
@@ -49,6 +50,7 @@
         "distinct_spans": 8,
         "duplicate_records": 0,
         "false_positives": 2,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 5,
           "rule": 1
@@ -80,6 +82,7 @@
         "distinct_spans": 6,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 3,
           "rule": 1,
@@ -106,6 +109,7 @@
         "distinct_spans": 6,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 5,
           "rule+model": 1
@@ -124,6 +128,7 @@
         "distinct_spans": 6,
         "duplicate_records": 0,
         "false_positives": 1,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 3,
           "rule": 2
@@ -149,6 +154,7 @@
         "distinct_spans": 8,
         "duplicate_records": 0,
         "false_positives": 2,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 4,
           "rule": 1,
@@ -181,6 +187,7 @@
         "distinct_spans": 4,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 2,
           "rule": 2
@@ -199,6 +206,7 @@
         "distinct_spans": 3,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 1,
           "rule+model": 2
@@ -217,6 +225,7 @@
         "distinct_spans": 3,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 3
         },
@@ -234,6 +243,7 @@
         "distinct_spans": 5,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 3,
           "rule": 2
@@ -252,6 +262,7 @@
         "distinct_spans": 4,
         "duplicate_records": 0,
         "false_positives": 1,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 3
         },
@@ -347,6 +358,7 @@
     "missed": 2,
     "records": 61,
     "matched_records": 55,
+    "multi_matched_labels": 10,
     "distinct_spans": 55,
     "matched_unique_spans": 49,
     "false_positives": 6,
@@ -375,6 +387,7 @@
         "distinct_spans": 8,
         "duplicate_records": 0,
         "false_positives": 2,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 5,
           "rule": 1
@@ -406,6 +419,7 @@
         "distinct_spans": 6,
         "duplicate_records": 2,
         "false_positives": 0,
+        "multi_matched_labels": 2,
         "detectors": {
           "model": 5,
           "rule": 3
@@ -431,6 +445,7 @@
         "distinct_spans": 6,
         "duplicate_records": 1,
         "false_positives": 0,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 6,
           "rule": 1
@@ -449,6 +464,7 @@
         "distinct_spans": 6,
         "duplicate_records": 0,
         "false_positives": 1,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 3,
           "rule": 2
@@ -474,6 +490,7 @@
         "distinct_spans": 8,
         "duplicate_records": 1,
         "false_positives": 2,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 5,
           "rule": 2
@@ -505,6 +522,7 @@
         "distinct_spans": 4,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 2,
           "rule": 2
@@ -523,6 +541,7 @@
         "distinct_spans": 3,
         "duplicate_records": 2,
         "false_positives": 0,
+        "multi_matched_labels": 2,
         "detectors": {
           "model": 3,
           "rule": 2
@@ -541,6 +560,7 @@
         "distinct_spans": 3,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 0,
         "detectors": {
           "model": 3
         },
@@ -558,6 +578,7 @@
         "distinct_spans": 6,
         "duplicate_records": 0,
         "false_positives": 0,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 4,
           "rule": 2
@@ -576,6 +597,7 @@
         "distinct_spans": 5,
         "duplicate_records": 0,
         "false_positives": 1,
+        "multi_matched_labels": 1,
         "detectors": {
           "model": 4
         },

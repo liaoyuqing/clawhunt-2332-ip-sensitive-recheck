@@ -111,6 +111,9 @@ def main() -> int:
          "%d + %d = %d" % (primary["distinct_spans"], primary["duplicate_records"], primary["records"]),
          "reports/eval_report.json"),
         ("AC1", "评测门槛判定", "passed=true", "passed=%s" % str(primary["passed"]).lower(), "reports/eval_report.md"),
+        ("AC1", "命中记录数 - 命中标注数 = 多记录共同覆盖的标注数", "等式成立",
+         "%d - %d = %d" % (primary["matched_records"], primary["hits"], primary["multi_matched_labels"]),
+         "reports/eval_report.json"),
         ("AC1", "detector 分布（rule/model/rule+model 命中数）", "三类均 > 0",
          "rule=%d model=%d rule+model=%d" % (
              primary["detectors"].get("rule", 0), primary["detectors"].get("model", 0),
@@ -151,6 +154,7 @@ def main() -> int:
         "recall": primary["recall"],
         "precision": primary["precision"],
         "matched_records": primary["matched_records"],
+        "multi_matched_labels": primary["multi_matched_labels"],
         "distinct_spans": primary["distinct_spans"],
         "duplicate_records_merged": primary["duplicate_records"],
         "duplicate_records_unmerged": baseline["duplicate_records"],
