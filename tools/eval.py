@@ -1,9 +1,11 @@
 """评测：在虚构评测集上跑完整链路，计算合并后的召回率与精确率。
 
-对齐口径：
+对齐口径（记录级，分子分母同源，可逐条核对）：
 - 候选与人工标注按「分段号 + 字符区间相交」对齐；
 - 一条标注最多被一条记录命中（重复命中不额外加分，正是合并要解决的问题）；
-- 无标注与之相交的记录即为误报。
+- 命中记录 = 至少命中一条标注的记录；误报记录 = 其余记录；因此
+  精确率 = 命中记录 / 落地记录 = 命中记录 / (命中记录 + 误报记录)；
+- 重复记录 = 落地记录 - 唯一片段数（同段同区间的多条记录）。
 
 输出：控制台摘要 + JSON（机器可读）与 Markdown（人读）两份报告。
 """
@@ -43,6 +45,10 @@ class DocEval:
     targets: int = 0
     hits: int = 0
     records: int = 0
+    matched_records: int = 0
+    matched_unique_spans: int = 0
+    distinct_spans: int = 0
+    duplicate_records: int = 0
     false_positives: int = 0
     missed: list[dict] = field(default_factory=list)
     false_positive_items: list[dict] = field(default_factory=list)
@@ -55,6 +61,10 @@ class DocEval:
             "targets": self.targets,
             "hits": self.hits,
             "records": self.records,
+            "matched_records": self.matched_records,
+            "matched_unique_spans": self.matched_unique_spans,
+            "distinct_spans": self.distinct_spans,
+            "duplicate_records": self.duplicate_records,
             "false_positives": self.false_positives,
             "detectors": dict(sorted(self.detectors.items())),
             "missed": self.missed,
@@ -111,6 +121,13 @@ def evaluate_document(document: Document, settings: Settings, dedupe: bool = Tru
                     "known_gap": target.quote in KNOWN_MISSES,
                 }
             )
+    result.matched_records = len(used_records)
+    all_spans = {(flag.seq, flag.start, flag.end) for flag in merged.flags}
+    result.distinct_spans = len(all_spans)
+    result.matched_unique_spans = len(
+        {(merged.flags[index].seq, merged.flags[index].start, merged.flags[index].end) for index in used_records}
+    )
+    result.duplicate_records = result.records - result.distinct_spans
     for index, flag in enumerate(merged.flags):
         if index in used_records:
             result.detectors[flag.detector] = result.detectors.get(flag.detector, 0) + 1
@@ -145,19 +162,21 @@ def run_eval(dedupe: bool = True, settings: Settings | None = None) -> dict:
     targets = sum(item.targets for item in per_doc)
     hits = sum(item.hits for item in per_doc)
     records = sum(item.records for item in per_doc)
+    matched_records = sum(item.matched_records for item in per_doc)
+    distinct_spans = sum(item.distinct_spans for item in per_doc)
     false_positives = sum(item.false_positives for item in per_doc)
     detectors: dict[str, int] = {}
     for item in per_doc:
         for key, value in item.detectors.items():
             detectors[key] = detectors.get(key, 0) + value
     recall = round(hits / targets, 4) if targets else 0.0
-    precision = round(hits / (hits + false_positives), 4) if (hits + false_positives) else 0.0
-    spans = sum(
-        len({(flag.seq, flag.start, flag.end) for flag in _doc_flags(doc, cfg, dedupe)})
-        for doc in documents
-    )
+    # 记录级精确率：分子是命中标注的记录数，分母是落地记录数，二者同源可对账。
+    precision = round(matched_records / records, 4) if records else 0.0
+    # 片段级精确率：唯一片段口径，排除「同一片段多条记录」对分子分母的污染。
+    matched_unique_spans = sum(item.matched_unique_spans for item in per_doc)
+    span_precision = round(matched_unique_spans / distinct_spans, 4) if distinct_spans else 0.0
     return {
-        "duplicate_records": records - spans,
+        "duplicate_records": records - distinct_spans,
         "dedupe": dedupe,
         "dedupe_note": "merged" if dedupe else "unmerged_control",
         "dataset": dataset_stats(documents),
@@ -165,10 +184,14 @@ def run_eval(dedupe: bool = True, settings: Settings | None = None) -> dict:
         "hits": hits,
         "missed": targets - hits,
         "records": records,
+        "matched_records": matched_records,
+        "distinct_spans": distinct_spans,
+        "matched_unique_spans": matched_unique_spans,
         "false_positives": false_positives,
         "database_rows_expected": records,
         "recall": recall,
         "precision": precision,
+        "span_precision": span_precision,
         "detectors": dict(sorted(detectors.items())),
         "thresholds": {"recall_min": RECALL_MIN, "precision_min": PRECISION_MIN},
         "passed": recall >= RECALL_MIN and precision >= PRECISION_MIN,
@@ -213,15 +236,47 @@ def render_markdown(report: dict, baseline: dict | None = None) -> str:
         "| 精确率 | %.2f%%（%d/%d） | >= 60%% | %s |"
         % (
             report["precision"] * 100,
-            report["hits"],
-            report["hits"] + report["false_positives"],
+            report["matched_records"],
+            report["records"],
             precision_ok,
         )
     )
-    lines.append("| 写入记录数 | %d | — | 同一片段合并后仅 1 条 |" % report["records"])
+    lines.append(
+        "| 精确率（唯一片段口径） | %.2f%%（%d/%d） | — | 排除重复记录影响的复核口径 |"
+        % (report["span_precision"] * 100, report["matched_unique_spans"], report["distinct_spans"])
+    )
+    lines.append("| 落地记录数 | %d | — | 同一片段合并后仅 1 条 |" % report["records"])
+    lines.append("| 命中标注的记录数 | %d | — | 至少命中一条标注 |" % report["matched_records"])
+    lines.append("| 误报记录数 | %d | — | 未命中任何标注 |" % report["false_positives"])
+    lines.append("| 唯一片段数 | %d | — | 按 (段号, 起, 止) 去重 |" % report["distinct_spans"])
     lines.append("")
     lines.append(
-        "按 detector 统计命中的人工标注数："
+        "对账恒等式（可逐条核对）：命中标注的记录数 %d + 误报记录数 %d = 落地记录数 %d；"
+        "唯一片段数 %d + 重复记录数 %d = 落地记录数 %d。"
+        % (
+            report["matched_records"],
+            report["false_positives"],
+            report["records"],
+            report["distinct_spans"],
+            report["duplicate_records"],
+            report["records"],
+        )
+    )
+    lines.append("")
+    lines.append(
+        "精确率口径：分母是落地记录数（%d），分子是其中至少命中一条人工标注的记录数（%d），"
+        "两者同源，因此 %.2f%% = %d / %d 可直接用报告里的数字验算。"
+        % (
+            report["records"],
+            report["matched_records"],
+            report["precision"] * 100,
+            report["matched_records"],
+            report["records"],
+        )
+    )
+    lines.append("")
+    lines.append(
+        "按 detector 统计命中标注的记录数："
         + "，".join("%s=%d" % item for item in report["detectors"].items())
     )
     lines.append("")
@@ -302,10 +357,13 @@ def render_markdown(report: dict, baseline: dict | None = None) -> str:
             )
         )
         lines.append("")
+        extra = baseline["records"] - report["records"]
+        exact_dups = baseline["duplicate_records"]
         lines.append(
-            "对照说明：同一条被规则与模型同时命中的片段，不去重时会写成多条记录（多出 %d 条），"
-            "既违反「同一片段只写 1 条」的验收要求，也会让复核队列出现重复条目。"
-            % (baseline["records"] - report["records"])
+            "对照说明：关闭合并后多出 %d 条记录，其中 %d 条是同一个片段被规则与模型各写一次"
+            "（同段号 + 同区间，完全重复），另外 %d 条是同段的区间部分重叠（模型圈到一个子串、"
+            "规则圈到整句，未合并就会在复核队列里出现两条指向同一处的记录）。"
+            % (extra, exact_dups, extra - exact_dups)
         )
         lines.append("")
     return "\n".join(lines)
@@ -334,8 +392,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     print("recall=%.4f hits=%d missed=%d" % (report["recall"], report["hits"], report["missed"]))
     print(
-        "precision=%.4f records=%d false_positives=%d"
-        % (report["precision"], report["records"], report["false_positives"])
+        "precision=%.4f records=%d matched_records=%d false_positives=%d"
+        % (
+            report["precision"],
+            report["records"],
+            report["matched_records"],
+            report["false_positives"],
+        )
     )
     print("detectors=" + json.dumps(report["detectors"], ensure_ascii=False))
     print("duplicate_records=merged:%d unmerged:%d" % (report["duplicate_records"], baseline["duplicate_records"]))

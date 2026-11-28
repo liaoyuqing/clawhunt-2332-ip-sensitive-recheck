@@ -26,7 +26,7 @@ app/api.py                      FastAPI 接口（复判 / 读回 / 健康检查�
 tools/fixtures.py               虚构评测集（10 篇 / 60 段 / 47 条人工标注）
 tools/eval.py                   评测：召回率与精确率，输出 JSON + Markdown
 tools/make_evidence.py          跑测试与评测，落证据到 docs/checks/
-tests/                          66 个单元与集成用例
+tests/                          68 个单元与集成用例
 reports/eval_report.md|json     已生成的评测报告（提交时的快照）
 docs/checks/                    原始测试日志、junit、机读验收状态
 ```
@@ -56,7 +56,7 @@ python -m pytest tests -v
 预期输出（实测）：
 
 ```
-66 passed
+68 passed
 ```
 
 带 junit 报告：
@@ -76,7 +76,7 @@ python tools/eval.py --out-dir reports
 ```
 documents=10 segments=60 targets=47
 recall=0.9574 hits=45 missed=2
-precision=0.8824 records=53 false_positives=6
+precision=0.8868 records=53 matched_records=47 false_positives=6
 detectors={"model": 32, "rule": 9, "rule+model": 6}
 duplicate_records=merged:0 unmerged:6
 baseline_no_dedup_records=61
@@ -85,6 +85,14 @@ passed=true
 
 同时写出 ```reports/eval_report.md```（人读）与 ```reports/eval_report.json```（机读）。
 脚本退出码 0 表示两项门槛（召回率 大于等于 95%、精确率 大于等于 60%）都通过。
+
+指标口径（报告里每个数字都能互相验算）：
+
+- 召回率 = 命中标注数 / 标注总数 = 45 / 47；
+- 精确率 = 命中标注的记录数 / 落地记录数 = 47 / 53（分子分母同源，不是 45/51）；
+- 对账恒等式一：命中标注的记录数 47 + 误报记录数 6 = 落地记录数 53；
+- 对账恒等式二：唯一片段数 53 + 重复记录数 0 = 落地记录数 53；
+- 关闭合并（对照）时落地记录 61 条，其中重复记录 6 条、唯一片段 55 条。
 
 ## 5. 一键生成证据
 

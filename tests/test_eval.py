@@ -40,6 +40,32 @@ def test_every_detector_participates() -> None:
     assert detectors.get("rule+model", 0) > 0
 
 
+def test_report_numbers_reconcile() -> None:
+    """报告里的每个数字都要能互相验算，避免出现「精确率分子分母与记录数对不上」。"""
+    report = run_eval(dedupe=True)
+    # 精确率：命中记录 / 落地记录，分子分母同源
+    assert report["matched_records"] + report["false_positives"] == report["records"]
+    assert abs(report["precision"] - round(report["matched_records"] / report["records"], 4)) < 1e-9
+    # 重复记录：落地记录 - 唯一片段
+    assert report["distinct_spans"] + report["duplicate_records"] == report["records"]
+    # 召回率：命中标注 / 标注总数
+    assert report["hits"] + report["missed"] == report["targets"]
+    assert abs(report["recall"] - round(report["hits"] / report["targets"], 4)) < 1e-9
+    # 唯一片段口径的精确率同样可验算，且合并后两条口径一致
+    assert abs(report["span_precision"] - round(report["matched_unique_spans"] / report["distinct_spans"], 4)) < 1e-9
+    assert report["span_precision"] == report["precision"]
+    # 合并口径下不应残留同段同区间的重复记录
+    assert report["duplicate_records"] == 0
+
+
+def test_unmerged_baseline_has_more_duplicates_than_merged() -> None:
+    merged = run_eval(dedupe=True)
+    unmerged = run_eval(dedupe=False)
+    assert unmerged["duplicate_records"] > merged["duplicate_records"]
+    assert unmerged["records"] > merged["records"]
+    assert unmerged["distinct_spans"] + unmerged["duplicate_records"] == unmerged["records"]
+
+
 def test_merged_baseline_writes_fewer_records_than_unmerged() -> None:
     merged = run_eval(dedupe=True)
     unmerged = run_eval(dedupe=False)

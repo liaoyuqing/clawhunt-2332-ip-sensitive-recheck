@@ -14,3 +14,7 @@ HANDOFF.md
 BLOCKER.md
 clean/
 publish-result*.json
+precheck-response.json
+submit-response.json
+*-response.json
+clean/
