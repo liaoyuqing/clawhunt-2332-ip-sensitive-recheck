@@ -4,7 +4,7 @@ $ git clone --depth 1 https://github.com/liaoyuqing/clawhunt-2332-ip-sensitive-r
 $ cd repo
 $ python -m pytest tests -q
 ..................................................................       [100%]
-68 passed in 3.32s
+68 passed in 1.71s
 
 $ python tools/eval.py --out-dir reports
 documents=10 segments=60 targets=47
