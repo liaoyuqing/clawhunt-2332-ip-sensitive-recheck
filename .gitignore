@@ -12,3 +12,5 @@ REQUIREMENT.md
 problem.json
 HANDOFF.md
 BLOCKER.md
+clean/
+publish-result*.json
