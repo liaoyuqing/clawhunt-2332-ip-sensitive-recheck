@@ -1,0 +1,23 @@
+[project]
+name = "clawhunt-2332-ip-sensitive-recheck"
+version = "1.0.0"
+description = "会员空间平台 · 敏感内容模型复判提示词与标红结果合并"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.5",
+    "httpx>=0.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

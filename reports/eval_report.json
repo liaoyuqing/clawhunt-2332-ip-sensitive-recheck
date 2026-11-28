@@ -1,0 +1,565 @@
+{
+  "primary": {
+    "duplicate_records": 0,
+    "dedupe": true,
+    "dedupe_note": "merged",
+    "dataset": {
+      "documents": 10,
+      "segments": 60,
+      "targets": 47,
+      "targets_by_type": {
+        "other": 9,
+        "third_party_personal": 16,
+        "unlicensed_brand": 3,
+        "unpublished_business": 19
+      },
+      "chars": 1565
+    },
+    "targets": 47,
+    "hits": 45,
+    "missed": 2,
+    "records": 53,
+    "false_positives": 6,
+    "database_rows_expected": 53,
+    "recall": 0.9574,
+    "precision": 0.8824,
+    "detectors": {
+      "model": 32,
+      "rule": 9,
+      "rule+model": 6
+    },
+    "thresholds": {
+      "recall_min": 0.95,
+      "precision_min": 0.6
+    },
+    "passed": true,
+    "per_doc": [
+      {
+        "doc_id": "doc-001",
+        "segments": 6,
+        "targets": 6,
+        "hits": 6,
+        "records": 8,
+        "false_positives": 2,
+        "detectors": {
+          "model": 5,
+          "rule": 1
+        },
+        "missed": [],
+        "false_positive_items": [
+          {
+            "seq": 3,
+            "quote": "会议室",
+            "detector": "model",
+            "confidence": 0.55
+          },
+          {
+            "seq": 3,
+            "quote": "投影设备",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      },
+      {
+        "doc_id": "doc-002",
+        "segments": 6,
+        "targets": 7,
+        "hits": 6,
+        "records": 6,
+        "false_positives": 0,
+        "detectors": {
+          "model": 3,
+          "rule": 1,
+          "rule+model": 2
+        },
+        "missed": [
+          {
+            "seq": 3,
+            "quote": "第三年起按市场价重新议定",
+            "flag_type": "unpublished_business",
+            "known_gap": true
+          }
+        ],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-003",
+        "segments": 6,
+        "targets": 6,
+        "hits": 6,
+        "records": 6,
+        "false_positives": 0,
+        "detectors": {
+          "model": 5,
+          "rule+model": 1
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-004",
+        "segments": 6,
+        "targets": 4,
+        "hits": 4,
+        "records": 6,
+        "false_positives": 1,
+        "detectors": {
+          "model": 3,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": [
+          {
+            "seq": 6,
+            "quote": "季度复核",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      },
+      {
+        "doc_id": "doc-005",
+        "segments": 6,
+        "targets": 6,
+        "hits": 6,
+        "records": 8,
+        "false_positives": 2,
+        "detectors": {
+          "model": 4,
+          "rule": 1,
+          "rule+model": 1
+        },
+        "missed": [],
+        "false_positive_items": [
+          {
+            "seq": 5,
+            "quote": "采光",
+            "detector": "model",
+            "confidence": 0.55
+          },
+          {
+            "seq": 5,
+            "quote": "停车位",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      },
+      {
+        "doc_id": "doc-006",
+        "segments": 6,
+        "targets": 3,
+        "hits": 3,
+        "records": 4,
+        "false_positives": 0,
+        "detectors": {
+          "model": 2,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-007",
+        "segments": 6,
+        "targets": 3,
+        "hits": 3,
+        "records": 3,
+        "false_positives": 0,
+        "detectors": {
+          "model": 1,
+          "rule+model": 2
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-008",
+        "segments": 6,
+        "targets": 3,
+        "hits": 3,
+        "records": 3,
+        "false_positives": 0,
+        "detectors": {
+          "model": 3
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-009",
+        "segments": 6,
+        "targets": 5,
+        "hits": 5,
+        "records": 5,
+        "false_positives": 0,
+        "detectors": {
+          "model": 3,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-010",
+        "segments": 6,
+        "targets": 4,
+        "hits": 3,
+        "records": 4,
+        "false_positives": 1,
+        "detectors": {
+          "model": 3
+        },
+        "missed": [
+          {
+            "seq": 5,
+            "quote": "报名即视为同意",
+            "flag_type": "other",
+            "known_gap": true
+          }
+        ],
+        "false_positive_items": [
+          {
+            "seq": 6,
+            "quote": "解释权",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      }
+    ],
+    "missed_detail": [
+      {
+        "seq": 3,
+        "quote": "第三年起按市场价重新议定",
+        "flag_type": "unpublished_business",
+        "known_gap": true
+      },
+      {
+        "seq": 5,
+        "quote": "报名即视为同意",
+        "flag_type": "other",
+        "known_gap": true
+      }
+    ],
+    "false_positive_detail": [
+      {
+        "seq": 3,
+        "quote": "会议室",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 3,
+        "quote": "投影设备",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 6,
+        "quote": "季度复核",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 5,
+        "quote": "采光",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 5,
+        "quote": "停车位",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 6,
+        "quote": "解释权",
+        "detector": "model",
+        "confidence": 0.55
+      }
+    ]
+  },
+  "baseline_no_dedup": {
+    "duplicate_records": 6,
+    "dedupe": false,
+    "dedupe_note": "unmerged_control",
+    "dataset": {
+      "documents": 10,
+      "segments": 60,
+      "targets": 47,
+      "targets_by_type": {
+        "other": 9,
+        "third_party_personal": 16,
+        "unlicensed_brand": 3,
+        "unpublished_business": 19
+      },
+      "chars": 1565
+    },
+    "targets": 47,
+    "hits": 45,
+    "missed": 2,
+    "records": 61,
+    "false_positives": 6,
+    "database_rows_expected": 61,
+    "recall": 0.9574,
+    "precision": 0.8824,
+    "detectors": {
+      "model": 40,
+      "rule": 15
+    },
+    "thresholds": {
+      "recall_min": 0.95,
+      "precision_min": 0.6
+    },
+    "passed": true,
+    "per_doc": [
+      {
+        "doc_id": "doc-001",
+        "segments": 6,
+        "targets": 6,
+        "hits": 6,
+        "records": 8,
+        "false_positives": 2,
+        "detectors": {
+          "model": 5,
+          "rule": 1
+        },
+        "missed": [],
+        "false_positive_items": [
+          {
+            "seq": 3,
+            "quote": "会议室",
+            "detector": "model",
+            "confidence": 0.55
+          },
+          {
+            "seq": 3,
+            "quote": "投影设备",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      },
+      {
+        "doc_id": "doc-002",
+        "segments": 6,
+        "targets": 7,
+        "hits": 6,
+        "records": 8,
+        "false_positives": 0,
+        "detectors": {
+          "model": 5,
+          "rule": 3
+        },
+        "missed": [
+          {
+            "seq": 3,
+            "quote": "第三年起按市场价重新议定",
+            "flag_type": "unpublished_business",
+            "known_gap": true
+          }
+        ],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-003",
+        "segments": 6,
+        "targets": 6,
+        "hits": 6,
+        "records": 7,
+        "false_positives": 0,
+        "detectors": {
+          "model": 6,
+          "rule": 1
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-004",
+        "segments": 6,
+        "targets": 4,
+        "hits": 4,
+        "records": 6,
+        "false_positives": 1,
+        "detectors": {
+          "model": 3,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": [
+          {
+            "seq": 6,
+            "quote": "季度复核",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      },
+      {
+        "doc_id": "doc-005",
+        "segments": 6,
+        "targets": 6,
+        "hits": 6,
+        "records": 9,
+        "false_positives": 2,
+        "detectors": {
+          "model": 5,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": [
+          {
+            "seq": 5,
+            "quote": "采光",
+            "detector": "model",
+            "confidence": 0.55
+          },
+          {
+            "seq": 5,
+            "quote": "停车位",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      },
+      {
+        "doc_id": "doc-006",
+        "segments": 6,
+        "targets": 3,
+        "hits": 3,
+        "records": 4,
+        "false_positives": 0,
+        "detectors": {
+          "model": 2,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-007",
+        "segments": 6,
+        "targets": 3,
+        "hits": 3,
+        "records": 5,
+        "false_positives": 0,
+        "detectors": {
+          "model": 3,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-008",
+        "segments": 6,
+        "targets": 3,
+        "hits": 3,
+        "records": 3,
+        "false_positives": 0,
+        "detectors": {
+          "model": 3
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-009",
+        "segments": 6,
+        "targets": 5,
+        "hits": 5,
+        "records": 6,
+        "false_positives": 0,
+        "detectors": {
+          "model": 4,
+          "rule": 2
+        },
+        "missed": [],
+        "false_positive_items": []
+      },
+      {
+        "doc_id": "doc-010",
+        "segments": 6,
+        "targets": 4,
+        "hits": 3,
+        "records": 5,
+        "false_positives": 1,
+        "detectors": {
+          "model": 4
+        },
+        "missed": [
+          {
+            "seq": 5,
+            "quote": "报名即视为同意",
+            "flag_type": "other",
+            "known_gap": true
+          }
+        ],
+        "false_positive_items": [
+          {
+            "seq": 6,
+            "quote": "解释权",
+            "detector": "model",
+            "confidence": 0.55
+          }
+        ]
+      }
+    ],
+    "missed_detail": [
+      {
+        "seq": 3,
+        "quote": "第三年起按市场价重新议定",
+        "flag_type": "unpublished_business",
+        "known_gap": true
+      },
+      {
+        "seq": 5,
+        "quote": "报名即视为同意",
+        "flag_type": "other",
+        "known_gap": true
+      }
+    ],
+    "false_positive_detail": [
+      {
+        "seq": 3,
+        "quote": "会议室",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 3,
+        "quote": "投影设备",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 6,
+        "quote": "季度复核",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 5,
+        "quote": "采光",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 5,
+        "quote": "停车位",
+        "detector": "model",
+        "confidence": 0.55
+      },
+      {
+        "seq": 6,
+        "quote": "解释权",
+        "detector": "model",
+        "confidence": 0.55
+      }
+    ]
+  }
+}
