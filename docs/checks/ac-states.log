@@ -1,0 +1,20 @@
+# 验收状态机读日志（由 tools/make_evidence.py 生成，数字均为实跑结果）
+#
+# 字段格式：AC编号｜状态项｜期望值｜实测值｜证据文件
+
+AC1｜评测集规模（文档/分段/标注）｜10 篇 / 60 段 / 47 条｜10 篇 / 60 段 / 47 条｜reports/eval_report.md
+AC1｜合并后召回率｜>= 95%｜95.74% (45/47)｜reports/eval_report.json
+AC1｜合并后精确率｜>= 60%｜88.24% (45/51)｜reports/eval_report.json
+AC1｜评测门槛判定｜passed=true｜passed=true｜reports/eval_report.md
+AC1｜detector 分布（rule/model/rule+model 命中数）｜三类均 > 0｜rule=9 model=32 rule+model=6｜reports/eval_report.md
+AC1｜反向对照：关闭合并后的记录数｜> 合并后记录数｜合并 53 条 / 不合并 61 条｜reports/eval_report.md
+AC2｜引用不在原文时被丢弃｜dropped 且 reason=quote_not_verbatim｜用例 test_hallucinated_quote_is_dropped_with_reason 通过（见 12 条引用相关用例）｜docs/checks/pytest.log
+AC2｜相关测试数（test 名字含 quote）｜>= 1｜12 条｜docs/checks/pytest.log
+AC2｜丢弃原因可追溯｜DropRecord 记录 seq/quote/reason｜见 tests/test_quote_guard.py 断言｜tests/test_quote_guard.py
+AC3｜同一片段双命中只写 1 条｜len(flags)==1 且 detector=rule+model｜用例断言通过｜docs/checks/pytest.log
+AC3｜相关测试数（test 名字含 merge/duplicate）｜>= 1｜14 条｜docs/checks/pytest.log
+AC3｜反向对照：关闭去重会写 2 条｜records_written==2｜用例断言通过｜tests/test_merge.py
+ALL｜pytest 用例总数｜全部通过｜66 用例 / 0 失败 / 0 错误（exit=0）｜docs/checks/pytest.log
+ALL｜评测脚本退出码｜0｜0｜docs/checks/eval-run.log
+ALL｜junit 报告｜存在且可解析｜docs/checks/pytest-junit.xml（66 个 testcase）｜docs/checks/pytest-junit.xml
+ALL｜测试整体状态｜PASS｜PASS｜docs/checks/pytest.log

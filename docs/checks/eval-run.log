@@ -1,0 +1,11 @@
+$ python tools/eval.py --out-dir reports
+
+documents=10 segments=60 targets=47
+recall=0.9574 hits=45 missed=2
+precision=0.8824 records=53 false_positives=6
+detectors={"model": 32, "rule": 9, "rule+model": 6}
+duplicate_records=merged:0 unmerged:6
+baseline_no_dedup_records=61
+passed=true
+json=reports\eval_report.json
+markdown=reports\eval_report.md

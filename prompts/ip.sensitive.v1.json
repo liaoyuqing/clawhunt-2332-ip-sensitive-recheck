@@ -1,0 +1,32 @@
+{
+  "prompt_version": "ip.sensitive.v1",
+  "batch_size": 30,
+  "context_segments": 1,
+  "output_mode": "json_object",
+  "fields": [
+    "seq",
+    "quote",
+    "flag_type",
+    "reason",
+    "confidence"
+  ],
+  "flag_types": [
+    "third_party_personal",
+    "unpublished_business",
+    "unlicensed_brand",
+    "other"
+  ],
+  "max_reason_chars": 40,
+  "max_quote_chars": 200,
+  "min_quote_chars": 2,
+  "quote_must_be_verbatim": true,
+  "min_model_confidence": 0.5,
+  "detectors": [
+    "rule",
+    "model",
+    "rule+model"
+  ],
+  "initial_disposition": "pending",
+  "strategy": "recall_first",
+  "placeholder": "{{SEGMENTS_JSON}}"
+}

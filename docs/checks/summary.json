@@ -1,0 +1,14 @@
+{
+  "tests": 66,
+  "failures": 0,
+  "errors": 0,
+  "pytest_exit": 0,
+  "eval_exit": 0,
+  "recall": 0.9574,
+  "precision": 0.8824,
+  "records_merged": 53,
+  "records_unmerged": 61,
+  "ac2_tests": 12,
+  "ac3_tests": 14,
+  "state": "PASS"
+}
